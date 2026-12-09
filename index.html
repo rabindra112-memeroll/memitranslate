@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memi Translate - AI translator</title>
+  <meta name="description" content="Translate Hindi, English, Hinglish, Japanese, Korean, Spanish and Chinese with natural grammar and Roman script.">
+  <meta name="theme-color" content="#0d0f14">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">Memi <span>Translate</span></a>
+    <span class="tag">AI-powered</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Translate naturally.</h1>
+      <p>Native script + Roman letters. Grammar first, not word by word.</p>
+    </section>
+
+    <section class="card">
+      <div class="langrow">
+        <label>From
+          <select id="source">
+            <option value="hi-Latn">Hinglish</option>
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="es">Spanish</option>
+            <option value="zh-CN">Chinese</option>
+          </select>
+        </label>
+
+        <button id="swap" class="swap" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+        <label>To
+          <select id="target">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="es">Spanish</option>
+            <option value="zh-CN">Chinese</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="langnote">Hindi, Japanese, Korean and Chinese show native + Roman letters.</p>
+
+      <label class="tone">Tone
+        <select id="tone">
+          <option value="natural">Natural</option>
+          <option value="formal">Formal</option>
+          <option value="friendly">Friendly</option>
+          <option value="whatsapp">WhatsApp-style</option>
+          <option value="professional">Professional</option>
+        </select>
+      </label>
+
+      <div class="inputbox">
+        <textarea id="text" maxlength="1000" rows="5" placeholder="Type or paste your text here..." aria-label="Text to translate"></textarea>
+        <div class="inputfoot">
+          <span id="count">0 / 1000</span>
+          <button id="clear" class="linkbtn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="examples" id="examples">
+        <button type="button" data-text="kaise ho" data-source="hi-Latn">kaise ho</button>
+        <button type="button" data-text="I want to watch a good anime" data-source="en">a good anime</button>
+        <button type="button" data-text="Thank you for your help" data-source="en">thank you</button>
+        <button type="button" data-text="¿Dónde está la estación?" data-source="es">la estación</button>
+      </div>
+
+      <button id="go" class="btn" type="button">Translate</button>
+      <p id="msg" class="msg" role="status"></p>
+    </section>
+
+    <section id="result" class="card result" hidden>
+      <div class="resulthead">
+        <h2>Translation</h2>
+        <span id="engine" class="pill">Gemini</span>
+      </div>
+
+      <div class="outblock">
+        <div class="outlabel">Native script
+          <button class="copy" type="button" data-copy="native">Copy</button>
+        </div>
+        <p id="native" class="native"></p>
+      </div>
+
+      <div id="romanwrap" class="outblock" hidden>
+        <div class="outlabel">Roman
+          <button class="copy" type="button" data-copy="roman">Copy</button>
+        </div>
+        <p id="roman" class="roman"></p>
+      </div>
+
+      <p id="notes" class="notes"></p>
+      <div class="resultfoot">
+        <button id="share" class="btn grey" type="button">Share</button>
+        <button id="again" class="btn grey" type="button">Translate again</button>
+      </div>
+    </section>
+
+    <p class="disclaimer">AI can make mistakes. Check important text before using it. Free tier may hit daily limits.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
